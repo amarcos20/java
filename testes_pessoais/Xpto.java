@@ -1,0 +1,8 @@
+public class Xpto implements Intset{
+    public boolean contains(int x) {return true;}
+    public boolean add(int x){return true;}
+    public boolean remove(int x){return true;}
+    public int size() {return 0;}
+    public void clear() {}
+    
+}
