@@ -102,6 +102,7 @@ public class SinglyLinkedList<T> {
    }
    
    public SinglyLinkedList cut(int a, int b){
+      SinglyLinkedList<T> nova = new SinglyLinkedList<>();
       Node<T> cur = first;
       for(int i=0;i<a;i++){
          cur = cur.getNext();
@@ -136,7 +137,6 @@ public class SinglyLinkedList<T> {
       cur.setNext(newNode);
       size++;
    }
-   
 }
 
    
