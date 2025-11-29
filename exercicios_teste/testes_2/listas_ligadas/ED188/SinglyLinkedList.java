@@ -88,183 +88,187 @@ public class SinglyLinkedList<T> {
         
       return cur.getValue();      
    }
+   public T remove(int pos){
+    if(isEmpty() || pos<0 || pos>=size){return null;}
+    Node<T> toremove;
+    if(pos==0){
+        toremove = first;
+        first = first.getNext();
+        size--;
+    }
+    else{
+        int k=0;
+        Node<T> cur = first;
+        while(k<pos-1){
+            if(cur.getNext()==null){break;}
+            cur = cur.getNext();
+            k++;
+        }
+        toremove = cur.getNext();
+        cur.setNext(cur.getNext().getNext());
+        size--;
+    }
+    return toremove.getValue();
+}
+
    public SinglyLinkedList<T> remove(int[] a) {
     if(a.length == 0){return copy();}
     SinglyLinkedList<T> nova = copy(); 
     for(int i=0;i<a.length;i++){
         int pos = a[i]-i;
-      if (isEmpty() || pos>=size || pos<0) return nova;
-      T remove;
-      if(pos==0){
-        nova.first = nova.first.getNext();
-      }
-      else{
-            Node<T> cur = nova.first;
-            int k = 0;
-            while (k<pos-1){
-                if(cur.getNext()==null){break;}
-                cur = cur.getNext();
-                k++;
-            }
-            Node<T> toremove = cur.getNext();
-            cur.setNext(toremove.getNext());
-        }
-        nova.size--;
+        nova.remove(pos);
     }
     return nova;
-}
+   }
     public SinglyLinkedList<T> copy(){
-        if(first == null){return null;}
-        SinglyLinkedList<T> copy = new SinglyLinkedList<>();
+       SinglyLinkedList<T> list = new SinglyLinkedList<>();
+       Node<T> cur = first;
+       while(cur!=null){
+        list.addLast(cur.getValue());
+        cur = cur.getNext();
+       }
+       return list;
+    }
+    public void duplicate(){
+        if(isEmpty()){
+            return;
+        }
         Node<T> cur = first;
         while(cur!=null){
-            copy.addLast(cur.getValue());
-            cur = cur.getNext();
+            Node<T> proximo = new Node<>(cur.getValue(),cur.getNext());
+            cur.setNext(proximo);
+            cur = cur.getNext().getNext();
+            size++;
         }
-        return copy;
     }
     public void duplicate(int pos){
+        if(pos<0 || pos>size || isEmpty()){
+            return;
+        }
         Node<T> cur = first;
         int k=0;
-        while(k<pos){
+        while(k<pos){            
             cur = cur.getNext();
             k++;
         }
-        Node<T> proximo = cur.getNext();
-        Node<T> inserir = new Node<T>(cur.getValue(),proximo);
-        cur.setNext(inserir);
+        Node<T> proximo = new Node<>(cur.getValue(),cur.getNext());
+        cur.setNext(proximo);
         size++;
     }
+
     public int count(T value){
-        Node<T> cur = first;
+        if(isEmpty()){return 0;}
         int count = 0;
+        Node<T> cur = first;
         while(cur!=null){
             if(cur.getValue().equals(value)){
                 count++;
             }
             cur = cur.getNext();
         }
-        return count;
+        return count;  
     }
+
+
    public void removeAll(T value){
-        while(first != null && first.getValue().equals(value)){
+    while(first!=null && first.getValue().equals(value) ){
+        first = first.getNext();
+        size--;
+    }
+    if(first!=null){
+        Node<T> cur = first;
+        while(cur!=null && cur.getNext()!=null){
+            if(cur.getNext().getValue().equals(value)){
+                cur.setNext(cur.getNext().getNext());
+                size--;
+            }
+            else{
+                cur = cur.getNext();
+                }
+            }
+        }
+    }
+    public SinglyLinkedList<T> reverse(){
+    SinglyLinkedList<T> list = new SinglyLinkedList<>();
+    if(size==0){
+        return list;
+        }
+    else{
+        Node<T> cur = first;
+        for(int i=0;i<size;i++){
+            list.addFirst(cur.getValue());
+            cur = cur.getNext();    
+        }
+        return list;
+        }
+    }
+    public int[] occurrences(T elem){
+        List<Integer> list = new ArrayList<>();
+        Node<T> cur = first;
+        for(int i=0;i<size;i++){
+            if(cur.getValue().equals(elem)){
+                list.add(i);
+            }
+            cur = cur.getNext();
+        }
+        if(list.isEmpty()){return null;}
+        int[] out = new int[list.size()];
+        for(int i=0;i<list.size();i++){
+            out[i] = list.get(i);
+        }
+        return out;
+    } 
+
+
+    public void remove(SinglyLinkedList<T> toRemove){
+        Node<T> cur_1 = toRemove.first;
+        List<T> list = new ArrayList<>();
+        while(cur_1!=null){
+            list.add(cur_1.getValue());
+            cur_1 = cur_1.getNext();
+        }
+        while(first!=null && list.contains(first.getValue())){
             first = first.getNext();
             size--;
         }
         if(first!=null){
         Node<T> cur = first;
-        while(cur != null && cur.getNext() != null){
-            if(cur.getNext().getValue().equals(value)){
-                cur.setNext(cur.getNext().getNext()); 
+        while(cur!=null && cur.getNext()!=null){
+            if(list.contains(cur.getNext().getValue())){
+                cur.setNext(cur.getNext().getNext());
                 size--;
-            } else {
+            }
+            else{
                 cur = cur.getNext();
             }
         }
     }
-   }
-   public SinglyLinkedList<T> reverse(){
-    if(size==0){
-        SinglyLinkedList<T> copy = new SinglyLinkedList<>();
-        return copy;
     }
-        SinglyLinkedList<T> copy = new SinglyLinkedList<>();
-        int k=0;
-        int t = size;
-        while(k<t){
-           copy.addFirst(first.getValue());
-            k++;
-            addLast(first.getValue());
-            removeFirst();
-            
-        }
-        return copy;
-   }
-
-    public int[] occurrences(T elem){
-        List<Integer> oc = new ArrayList<>();
-        int k=0;
-        Node<T> cur = first;
-        while(k<size){
-            if (cur.getValue().equals(elem)){
-                oc.add(k);
-            }
-            cur = cur.getNext();
-            k++;
-        }
-        if(oc.size()==0){return null;}
-        int[] oc_final = new int[oc.size()];
-        for(int i=0;i<oc.size();i++){
-            oc_final[i] = oc.get(i);
-        }
-        return oc_final;
-    } 
-
-
-    // public void remove(SinglyLinkedList<T> toRemove){
-    //     Node<T> cur_1 = toRemove.first;
-    //     Set<T> list = new HashSet<>();
-    //     while(cur_1!=null){
-    //         list.add(cur_1.getValue());
-    //         cur_1 = cur_1.getNext();
-    //     }
-
-    //     if(first == null) {
-    //         return;
-    //     }
-
-    //     while (first != null && list.contains(first.getValue())) {
-    //         System.out.println("Removendo cabeça: " + first.getValue());
-    //         if(first.getNext()==null){
-    //             size--;
-    //             first = first.getNext();
-    //             return;
-    //             }    
-    //             size--;
-    //             first = first.getNext();
-    //         }
-
-    //     Node<T> cur = first;
-    //     while(cur.getNext()!=null){
-    //         if(list.contains(cur.getNext().getValue())){
-    //             cur.setNext(cur.getNext().getNext());
-    //             size--;
-    //         }
-    //         else{
-    //             cur = cur.getNext();
-    //             }
-    //     }
-    // }
 
     public SinglyLinkedList<T> cut(int a, int b){
+        SinglyLinkedList<T> list = new SinglyLinkedList<>();
         Node<T> cur = first;
-        int k = 0;
-        SinglyLinkedList<T> nova = new SinglyLinkedList<T>();
+        int k=0;
         while(k<a){
             cur = cur.getNext();
             k++;
         }
-        while(k<=b){
-            nova.addLast(cur.getValue());
+        for(int i=a;i<=b;i++){
+            list.addLast(cur.getValue());
             cur = cur.getNext();
-            k++;
         }
-        return nova;
+        return list;
     }
     public void shift(int k){
+        int actual = k % size;
         int i=0;
-        while(i<k){
-        Node<T> cur = first;
-        while(cur.getNext()!=null){
-            cur = cur.getNext();
-        }
-        addFirst(cur.getValue());
-        i++;
+        while(i<actual){
+            addFirst(getLast());
+            removeLast();
+            i++;
         }
     }
-        
 
-    
    // Converte a lista para uma String
    public String toString() {
       String str = "{";      

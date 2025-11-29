@@ -1,0 +1,8 @@
+60
+6
+pedro 42
+luis 30
+ricardo 12
+patricia 31
+joao 65
+maria 7

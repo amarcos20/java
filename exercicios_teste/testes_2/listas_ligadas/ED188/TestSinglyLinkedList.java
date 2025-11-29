@@ -4,20 +4,19 @@ public class TestSinglyLinkedList {
       // Criacao de lista de inteiros
       SinglyLinkedList<Integer> list = new SinglyLinkedList<Integer>();
 
-      // Escrevendo lista (no inicio esta vazia)
-      System.out.println(list);
+      // // Escrevendo lista (no inicio esta vazia)
+      // System.out.println(list);
 
-      // Verificando se esta vazia
-      System.out.println("isEmpty? " + list.isEmpty());     
+      // // Verificando se esta vazia
+      // System.out.println("isEmpty? " + list.isEmpty());     
       
       // Adicionando numeros de 1 a 5 ao final da lista
-      for (int i=1; i<=5; i++)
-         list.addLast(i);
+      
       // System.out.println(list);
 
       // Adicionando numeros de 6 a 10 ao inicio da lista
-      for (int i=6; i<=10; i++)
-         list.addFirst(i);
+      for (int i=2; i<=10; i+=2)
+         list.addLast(i);
       // System.out.println(list);
 
       // // Verificando o tamanho da lista
@@ -64,17 +63,26 @@ public class TestSinglyLinkedList {
 //       nova.removeAll(9);
 //       System.out.println(nova);
 //       System.out.println(nova.size());
-         System.out.println(list.toString());
-         int[] out = new int[3];
-         out[0] = 2;
-         out[1] = 4;
-         out[2] = 7;
-         SinglyLinkedList<Integer> outi= list.remove(out);
-         System.out.println(outi.toString());
-         System.out.println(outi.size());
+         // System.out.println(list.toString());
+         // int[] out = new int[3];
+         // out[0] = 1;
+         // out[1] = 1;
+         // out[2] = 8;
+         // for(int i=0;i<out.length;i++){
+         //    list.remove(out[i]);  
+         // }
          System.out.println(list.toString());
          System.out.println(list.size());
-
+         list.duplicate();
+         System.out.println(list.toString());
+         System.out.println(list.size());
+         list.removeAll(4);
+         System.out.println(list.toString());
+         System.out.println(list.size());
+         SinglyLinkedList<Integer> a = list.cut(2,6);
+         System.out.println(list.toString());
+         list.shift(5);
+         System.out.println(list.toString());
 //       SinglyLinkedList<String> n = new SinglyLinkedList<>();
 //       n.addLast("a");
 //       n.addLast("b");

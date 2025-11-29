@@ -90,6 +90,25 @@ public class SinglyLinkedList<T> {
       return str;
    }
 
+   public T get(int pos){
+      if(isEmpty() || pos>=size || pos<0){
+         return null;
+      }
+      if(pos==0){
+         return getFirst();
+      }
+      if(pos==size-1){
+         return getLast();
+      }
+      Node<T> cur = first;
+      int k=0;
+      while(k<pos){
+         cur = cur.getNext();
+         k++;
+      }
+      return cur.getValue();
+   }
+
    public SinglyLinkedList<T> reverse(){
         // Usa addFirst na nova lista para inverter a ordem
         SinglyLinkedList<T> reversedList = new SinglyLinkedList<>();

@@ -1,0 +1,6 @@
+5 3
+luke edados 9
+darthvader edados 8
+hansolo pfuncional 8
+luke edados 11
+bobafett calculo 9
